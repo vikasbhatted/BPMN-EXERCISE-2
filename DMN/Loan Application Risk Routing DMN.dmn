@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_013o4b1" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.49.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+  <decision id="evaluate-loan-risk" name="Evaluate Loan Risk">
+    <decisionTable id="DecisionTable_073vexr">
+      <input id="Input_1" label="Credit Score">
+        <inputExpression id="InputExpression_1" typeRef="number">
+          <text>creditScore</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_0p3yuzk" label="Loan Amount">
+        <inputExpression id="LiteralExpression_00tnx45" typeRef="number">
+          <text>Loan Amount</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Risk Tier" name="riskTier" typeRef="string" />
+      <output id="OutputClause_17mc1e2" label="Manual Review Required" name="requiresManualReview" typeRef="boolean" />
+      <rule id="DecisionRule_1er05j2">
+        <inputEntry id="UnaryTests_1stlvez">
+          <text>&gt;= 750</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yj8pp0">
+          <text>&lt;= 50000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1wkw0j2">
+          <text>"LOW"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0bixbp1">
+          <text>FALSE</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0wj33a1">
+        <inputEntry id="UnaryTests_0491yfy">
+          <text>&gt;= 750</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0durjpl">
+          <text>&gt; 50000</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ruunvn">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_1il1jxj">
+          <text>TRUE</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_14olrgt">
+        <inputEntry id="UnaryTests_1jqvkoj">
+          <text>[600..749]</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1j6c2tb">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0bukxjk">
+          <text>"MEDIUM"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_0l5udwi">
+          <text>TRUE</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1drfukk">
+        <inputEntry id="UnaryTests_0v50dsr">
+          <text>&lt; 600</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10mwdma">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0h9uiyi">
+          <text>"HIGH"</text>
+        </outputEntry>
+        <outputEntry id="LiteralExpression_12u8crh">
+          <text>FALSE</text>
+        </outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram>
+      <dmndi:DMNShape id="Decision_1c5x8hx_di" dmnElementRef="evaluate-loan-risk">
+        <dc:Bounds height="80" width="180" x="160" y="100" />
+      </dmndi:DMNShape>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
